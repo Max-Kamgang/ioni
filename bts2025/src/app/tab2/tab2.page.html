@@ -1,0 +1,82 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      Ajouter un Local
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Ajouter un Local</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <!-- Formulaire pour ajouter un local -->
+  <div class="local-form-container">
+    <ion-card class="local-card">
+      <ion-card-header>
+        <ion-card-title>Ajouter un Nouveau Local</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="form-group">
+          <ion-item lines="full" class="input-field">
+            <ion-label position="floating"></ion-label>
+            <ion-input id="buildingId" type="text" placeholder="Entrez l'ID"></ion-input>
+          </ion-item>
+        </div>
+        <div class="form-group">
+          <ion-item lines="full" class="input-field">
+            <ion-label position="floating"></ion-label>
+            <ion-input id="capacity" type="number" placeholder="Entrez le nombre de places"></ion-input>
+          </ion-item>
+        
+        </div>
+        <div class="form-group">
+          <ion-item lines="full" class="input-fiel">
+            <ion-label position="floating"></ion-label>
+            <ion-input id="buildingCode" type="text" placeholder="Entrez le code"></ion-input>
+          </ion-item>
+        </div>
+        <div class="form-actions">
+          <ion-button expand="block" color="success" class="submit-button" onclick="addLocal()">
+            Ajouter
+          </ion-button>
+        </div>
+        <!-- Message de succès -->
+        <div id="success-message" class="success-message" style="display: none;">
+          <ion-icon name="checkmark-circl" color="success"></ion-icon>
+          <span>Local ajouté avec succès !</span>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>
+
+<!-- Script pour gérer l'ajout du local -->
+<script>
+  function addLocal() {
+    const buildingId = document.getElementById('buildingId').value.trim();
+    const capacity = document.getElementById('capacity').value.trim();
+    const buildingCode = document.getElementById('buildingCode').value.trim();
+    const successMessage = document.getElementById('success-message');
+
+    // Vérifier si les champs sont remplis
+    if (!buildingId || !capacity || !buildingCode) {
+      alert('Veuillez remplir tous les champs !');
+      return;
+    }
+
+    // Simuler l'ajout d'un local (aucune sauvegarde réelle)
+    console.log('Local ajouté :', { buildingId, capacity, buildingCode });
+
+    // Afficher le message de succès
+    successMessage.style.display = 'flex';
+
+    // Masquer le message après 2 secondes
+    setTimeout(() => {
+      successMessage.style.display = 'none';
+    }, 2000);
+  }
+</script>

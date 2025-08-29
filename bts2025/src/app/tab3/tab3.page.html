@@ -1,0 +1,101 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      Ajouter une Occupation
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Ajouter une Occupation</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <!-- Formulaire pour ajouter une occupation -->
+  <div class="occupation-form-container">
+    <ion-card class="occupation-card">
+      <ion-card-header>
+        <ion-card-title>Ajouter une Nouvelle Occupation</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <!-- Code du Local -->
+        <div class="form-group">
+          <ion-item lines="full" class="input-field">
+            <ion-label position="floating"></ion-label>
+            <ion-input id="localCode" type="number" min="1" max="3" placeholder="Entrez le code du local (1-3)"></ion-input>
+          </ion-item>
+        </div>
+        <!-- Code du Membre -->
+        <div class="form-group">
+          <ion-item lines="full" class="input-field">
+            <ion-label position="floating"></ion-label>
+            <ion-input id="memberCode" type="number" min="1" max="5" placeholder="Entrez le code du membre (1-5)"></ion-input>
+          </ion-item>
+        </div>
+        <!-- Date -->
+        <div class="form-group">
+          <ion-item lines="full" class="input-field">
+            <ion-label position="floating"></ion-label>
+            <ion-input id="date" type="date"></ion-input>
+          </ion-item>
+        </div>
+        <!-- Heure -->
+        <div class="form-group">
+          <ion-item lines="full" class="input-field">
+            <ion-label position="floating"></ion-label>
+            <ion-input id="time" type="time"></ion-input>
+          </ion-item>
+        </div>
+        <!-- Durée -->
+        <div class="form-group">
+          <ion-item lines="full" class="input-field">
+            <ion-label position="floating"></ion-label>
+            <ion-input id="duration" type="number" min="1" placeholder="Entrez la durée"></ion-input>
+          </ion-item>
+        </div>
+        <!-- Bouton Ajouter -->
+        <div class="form-actions">
+          <ion-button expand="block" color="success" class="submit-button" onclick="addOccupation()">
+            Ajouter
+          </ion-button>
+        </div>
+        <!-- Message de succès -->
+        <div id="success-message" class="success-message" style="display: none;">
+          <ion-icon name="checkmark-circle" color="success"></ion-icon>
+          <span>Occupation ajoutée avec succès !</span>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>
+
+<!-- Script pour gérer l'ajout de l'occupation -->
+<script>
+  function addOccupation() {
+    const localCode = document.getElementById('localCode').value.trim();
+    const memberCode = document.getElementById('memberCode').value.trim();
+    const date = document.getElementById('date').value;
+    const time = document.getElementById('time').value;
+    const duration = document.getElementById('duration').value;
+    const successMessage = document.getElementById('success-message');
+
+    // Vérifier si tous les champs sont remplis
+    if (!localCode || !memberCode || !date || !time || !duration) {
+      alert("Veuillez remplir tous les champs !");
+      return;
+    }
+
+    // Simuler l'ajout d'une occupation (aucune sauvegarde réelle)
+    console.log("Occupation ajoutée :", { localCode, memberCode, date, time, duration });
+
+    // Afficher le message de succès
+    successMessage.style.display = "flex";
+
+    // Masquer le message après 2 secondes
+    setTimeout(() => {
+      successMessage.style.display = "none";
+    }, 2000);
+  }
+</script>

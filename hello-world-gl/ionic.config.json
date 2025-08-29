@@ -1,0 +1,7 @@
+{
+  "name": "HelloWorld GL",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

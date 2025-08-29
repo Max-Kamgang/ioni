@@ -1,0 +1,71 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      Ajouter un Membre
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Ajouter un Membre</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <!-- Formulaire pour ajouter un membre -->
+  <div class="member-form-container">
+    <ion-card class="member-card">
+      <ion-card-header>
+        <ion-card-title>Ajouter un Nouveau Membre</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="form-group">
+          <ion-item lines="full" class="input-field">
+            <ion-label position="floating">Nom</ion-label>
+            <ion-input id="lastName" type="text" placeholder="Entrez le nom"></ion-input>
+          </ion-item>
+        </div>
+        <div class="form-group">
+          <ion-item lines="full" class="input-field">
+            <ion-label position="floating">Prénom</ion-label>
+            <ion-input id="firstName" type="text" placeholder="Entrez le prénom"></ion-input>
+          </ion-item>
+        </div>
+        <div class="form-actions">
+          <ion-button expand="block" color="primary" class="submit-button" onclick="validateForm()">
+            Valider
+          </ion-button>
+        </div>
+        <!-- Message de succès -->
+        <div id="success-message" class="success-message" style="display: none;">
+          <ion-icon name="checkmark-circle" color="success"></ion-icon>
+          <span>Inséré avec succès !</span>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>
+
+<!-- Script pour gérer la validation -->
+<script>
+  function validateForm() {
+    const lastName = document.getElementById('lastName').value.trim();
+    const firstName = document.getElementById('firstName').value.trim();
+    const successMessage = document.getElementById('success-message');
+
+    // Vérifier si les champs sont remplis
+    if (!lastName || !firstName) {
+      alert('Veuillez remplir tous les champs !');
+      return;
+    }
+
+    // Afficher le message de succès
+    successMessage.style.display = 'flex';
+
+    // Masquer le message après 2 secondes
+    setTimeout(() => {
+      successMessage.style.display = 'none';
+    }, 2000);
+  }
+</script>

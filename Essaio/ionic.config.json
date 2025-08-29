@@ -1,0 +1,7 @@
+{
+  "name": "Essaio",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

@@ -1,0 +1,95 @@
+/* Conteneur principal du formulaire */
+.member-form-container {
+    padding: 20px;
+    display: flex;
+    justify-content: center; /* Centrer horizontalement */
+    align-items: center; /* Centrer verticalement */
+    min-height: 100vh; /* Hauteur minimale pour occuper toute la vue */
+    background-color: #f5f5f5; /* Fond légèrement grisé */
+  }
+  
+  /* Style de la carte contenant le formulaire */
+  .member-card {
+    width: 100%;
+    max-width: 450px; /* Largeur maximale pour une meilleure lisibilité */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1); /* Ombre douce */
+    border-radius: 12px; /* Coins arrondis */
+    background-color: #ffffff; /* Fond blanc */
+    padding: 20px;
+  }
+  
+  /* Titre de la carte */
+  ion-card-title {
+    font-size: 22px;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 20px;
+    color: var(--ion-color-primary); /* Couleur principale Ionic */
+  }
+  
+  /* Groupes de champs (nom et prénom) */
+  .form-group {
+    margin-bottom: 15px; /* Espacement entre les champs */
+  }
+  
+  /* Style des champs de saisie */
+  .input-field {
+    --background: #fafafa; /* Fond clair pour les champs */
+    --border-radius: 8px; /* Coins arrondis */
+    --padding-start: 15px; /* Espacement interne */
+    --inner-padding-end: 15px;
+    --inner-padding-top: 10px;
+    --inner-padding-bottom: 10px;
+    border: 1px solid #ddd; /* Bordure fine */
+    transition: border-color 0.3s ease; /* Animation fluide */
+  }
+  
+  .input-field:focus-within {
+    border-color: var(--ion-color-primary); /* Bordure colorée lors du focus */
+  }
+  
+  ion-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #333; /* Texte foncé pour un bon contraste */
+  }
+  
+  ion-input {
+    font-size: 16px;
+    color: #555; /* Texte légèrement plus clair */
+  }
+  
+  /* Bouton "Valider" */
+  .submit-button {
+    margin-top: 20px; /* Espacement au-dessus du bouton */
+    font-size: 16px;
+    font-weight: bold;
+    text-transform: uppercase; /* Texte en majuscules */
+    letter-spacing: 1px; /* Espacement entre les lettres */
+    --border-radius: 8px; /* Coins arrondis */
+    height: 50px; /* Hauteur fixe */
+    transition: transform 0.3s ease; /* Animation fluide */
+  }
+  
+  .submit-button:hover {
+    transform: scale(1.02); /* Légère augmentation de taille */
+  }
+  
+  /* Message de succès */
+  .success-message {
+    display: none; /* Masqué par défaut */
+    align-items: center; /* Aligner les éléments horizontalement */
+    justify-content: center; /* Centrer verticalement */
+    margin-top: 20px; /* Espacement au-dessus */
+    padding: 10px 15px; /* Espacement interne */
+    background-color: #e8fff3; /* Fond vert clair */
+    border: 1px solid #b7e0c2; /* Bordure verte */
+    border-radius: 8px; /* Coins arrondis */
+    color: #28a745; /* Texte vert */
+    font-size: 14px;
+    font-weight: 500;
+  }
+  
+  .success-message ion-icon {
+    margin-right: 10px; /* Espacement entre l'icône et le texte */
+  }
